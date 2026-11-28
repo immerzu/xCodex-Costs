@@ -43,11 +43,25 @@ Vorbild/Referenz für Aufbau und Ton: `F:\001_Coding_Projekte\xDSH_Costs`.
 | Greasy Fork | <https://greasyfork.org/de/scripts/603426-xcodex-costs> |
 | Skript-ID | **603426** |
 | Locale | `de` (für immer festgelegt) |
-| Stand | v1.0.38, 2026-11-28 |
+| Stand | v1.0.39, 2026-11-28 |
 
-Kein Auto-Sync: GF zieht den Code nicht selbst aus dem Repo.
-Neue Version = manueller Upload über `https://greasyfork.org/de/script_versions/new`
-(Code-Datei + `description.md` als Markdown, DE → RU → EN in einem Feld).
+**Auto-Update (geprüft 2026-11-28).** Greasy Fork synchronisiert den Quelltext
+**automatisch** aus dem GitHub-Repo:
+
+```
+https://raw.githubusercontent.com/immerzu/xCodex-Costs/main/xcodex-costs.user.js
+```
+
+- Sync-Art: **Automatisch** (GF prüft regelmäßig auf eine höhere `@version`).
+- Zusätzlich GitHub-Webhook (Push → GF sofort), Payload
+  `https://greasyfork.org/de/users/1629833-immerzu/webhook`, Content-Type `application/json`.
+- **Kein manueller Upload nötig.** Version in `xcodex-costs.user.js` anheben und pushen;
+  GF übernimmt den Stand selbst. Sofort anstoßen:
+  <https://greasyfork.org/de/scripts/603426-xcodex-costs/admin>
+  → „Jetzt aktualisieren und synchronisieren".
+- **Nicht jsDelivr als Sync-Quelle verwenden** (früher so eingestellt): `cdn.jsdelivr.net/gh/...@main`
+  liefert nach einem Push bis zu 12 h den alten Stand — GF sah dann tagelang die alte Version.
+  Raw-URL nutzen, die ist sofort aktuell.
 
 ## Builds: Ablage in `1_Ausgabe/` (Dauerregel, Nutzeranweisung 2026-11-28)
 
