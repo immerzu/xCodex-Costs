@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         xCodex Costs
 // @namespace    https://github.com/immerzu
-// @version      1.0.37
+// @version      1.0.38
 // @description  Zeigt das 5-Stunden-Limit und das wöchentliche Limit des ChatGPT-Kontos als schwebendes Badge auf chatgpt.com. Kein API-Key, keine Modellaufrufe — liest nur die Werte, die die eigene Nutzungsseite selbst abruft.
 // @description:en  Shows the 5-hour limit and the weekly limit of the ChatGPT account as a floating badge on chatgpt.com. No API key and no model calls — it only reads the values your own usage page fetches.
 // @description:ru  Показывает 5-часовой лимит и недельный лимит аккаунта ChatGPT в виде плавающего бейджа на chatgpt.com. Без API-ключа и вызовов моделей — читает только значения, которые запрашивает ваша страница использования.
@@ -51,6 +51,11 @@
         MIN_REFRESH_MS: 15 * 1000,        // Mindestabstand bei Fokus/Start
         STALE_MS: 30 * 60 * 1000,         // ab wann ein Wert als „alt" gilt
         TIMEOUT_MS: 15000,
+        // Feste Badge-Breite. In `ch` statt px, damit sie auch bei anderer
+        // Monoschrift (Menlo, SF Mono) nicht zu schmal wird: 2 px Rahmen
+        // + 18 px Innenabstand + 15 px Spaltenabstände + 33,4 ch Spalten.
+        BADGE_WIDTH: 'calc(33.4ch + 35px)',
+        BADGE_COLUMNS: '2.7ch 10.6ch 9.5ch minmax(0,1fr)',  // Symbol | Label | Wert | Reset
         DEBUG: false,
         KEY: {
             snapshot: 'xcodex.snapshot',
@@ -439,6 +444,11 @@
             'bottom:16px',
             'z-index:2147483647',
             'display:flex',
+            'box-sizing:border-box',
+            // Feste Breite: sonst wandert der Rahmen, sobald Reset-Zeiten,
+            // Prozentwerte oder die Gutschein-Zeile länger/kürzer werden.
+            'width:' + CFG.BADGE_WIDTH,
+            'overflow:hidden',
             'align-items:center',
             'gap:6px',
             'padding:4px 10px 4px 8px',
@@ -460,12 +470,20 @@
         text.dataset.role = 'text';
         text.style.cssText = [
             'display:grid',
-            'grid-template-columns:auto auto auto auto',
+            // Feste Spalten (Symbol | Label | Wert | Reset) — sonst verschiebt
+            // sich der ganze Rahmen mit der Länge des Textes. Die letzte Spalte
+            // gleicht den Rest der festen Badge-Breite aus.
+            'grid-template-columns:' + CFG.BADGE_COLUMNS,
             'column-gap:5px',
             'row-gap:2px',
             'align-items:center',
             'justify-items:start',
-            'white-space:nowrap'
+            'white-space:nowrap',
+            // Als Flex-Kind muss das Raster die volle Badge-Breite bekommen,
+            // sonst fällt die Ausgleichsspalte auf 0 zusammen.
+            'flex:1 1 auto',
+            'min-width:0',
+            'width:100%'
         ].join(';');
 
         const mk = (role, extra, area) => {
@@ -474,6 +492,8 @@
             el.style.cssText = (extra || '') + (area ? ';grid-area:' + area : '');
             return el;
         };
+        // Lange Texte werden abgeschnitten, statt die feste Breite zu sprengen.
+        const ELLIP = 'overflow:hidden;text-overflow:ellipsis';
 
         // Der Blitz trägt die Statusfarbe — dafür muss er als Textzeichen
         // gerendert werden, nicht als farbiges Emoji (font-variant-emoji).
@@ -483,17 +503,17 @@
         bolt.style.cssText = 'font-variant-emoji:text;color:#8a8a8a;line-height:1;justify-self:center;grid-area:1/1';
         bolt.setAttribute('aria-hidden', 'true');
 
-        const l1label = mk('l1label', '', '1/2');
-        const l1val = mk('l1val', 'font-variant-numeric:tabular-nums', '1/3');
-        const l1reset = mk('l1reset', 'opacity:0.85', '1/4');
+        const l1label = mk('l1label', ELLIP, '1/2');
+        const l1val = mk('l1val', 'font-variant-numeric:tabular-nums;' + ELLIP, '1/3');
+        const l1reset = mk('l1reset', 'opacity:0.85;justify-self:end', '1/4');
         const dot = mk('dot', 'width:8px;height:8px;border-radius:50%;background:#8a8a8a;justify-self:center', '2/1');
-        const l2label = mk('l2label', '', '2/2');
-        const l2val = mk('l2val', 'font-variant-numeric:tabular-nums', '2/3');
-        const l2reset = mk('l2reset', 'opacity:0.85', '2/4');
+        const l2label = mk('l2label', ELLIP, '2/2');
+        const l2val = mk('l2val', 'font-variant-numeric:tabular-nums;' + ELLIP, '2/3');
+        const l2reset = mk('l2reset', 'opacity:0.85;justify-self:end', '2/4');
         const paceIcon = mk('paceicon', 'justify-self:center;opacity:0.75', '3/1');
         paceIcon.textContent = '▣';
-        const statLabel = mk('statlabel', '', '3/2');
-        const paceVal = mk('paceval', 'font-variant-numeric:tabular-nums', '3/3');
+        const statLabel = mk('statlabel', ELLIP, '3/2');
+        const paceVal = mk('paceval', 'font-variant-numeric:tabular-nums;' + ELLIP, '3/3');
         const statExtra = mk('statextra', 'opacity:0.85;justify-self:end', '3/4');
 
 
@@ -527,6 +547,13 @@
         set('l1label', t.label);
         set('l1val', t.value);
         set('l1reset', t.reset || '');
+        const l1val = el.querySelector('[data-role="l1val"]');
+        if (l1val) {
+            // Ohne Label („Login nötig", Fehlertext) darf der Wert die
+            // restlichen Spalten belegen — die Breite bleibt trotzdem fest.
+            const area = t.label ? '1/3' : '1/2/2/5';
+            if (l1val.style.gridArea !== area) l1val.style.gridArea = area;
+        }
         set('l2label', b.label);
         set('l2val', b.value);
         set('l2reset', b.reset || '');

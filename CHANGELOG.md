@@ -1,6 +1,16 @@
 # CHANGELOG
 
-## 1.0.37 — 2026-11-09
+## 1.0.38 — 2026-11-28
+
+- **Badge hat jetzt eine feste Breite** (237 px bei Consolas, in `ch` definiert, damit
+  auch Menlo/SF Mono passen). Vorher hing die Breite am Inhalt: Mit/ohne Reset-Zeiten,
+  bei `100 %` oder in der Gutschein-Zeile sprang der Rahmen zwischen ca. 120 und 220 px.
+- Die vier Spalten stehen fest (Symbol · Label · Wert · Reset/Ausgleich) und die letzte
+  Spalte ist rechtsbündig — die Kanten bleiben an derselben Stelle.
+- Zu lange Texte (Fehlermeldungen, „Login nötig") werden abgeschnitten statt das Badge
+  zu verbreitern; ohne Label nutzt der Wert die Spalten 2–4.
+
+## 1.0.37 - 2026-11-09
 
 - Credit-Wert mit Präfix **`CR`** statt `◈` und **rechtsbündig** am Badge-Rand:
   `⊘ Limit            CR 212`. Ohne Limit/Gutscheine: `Credits            CR 212`.
