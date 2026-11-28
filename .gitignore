@@ -1,3 +1,8 @@
 out/
-!Ausgabe/
 *.tmp
+
+# Versionskopien (nie committen) — Ablageort für Builds: 1_Ausgabe/
+1_Ausgabe/
+
+# Browser-Automation (Playwright-Profil, Testartefakte)
+.playwright-mcp/

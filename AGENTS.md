@@ -43,11 +43,26 @@ Vorbild/Referenz für Aufbau und Ton: `F:\001_Coding_Projekte\xDSH_Costs`.
 | Greasy Fork | <https://greasyfork.org/de/scripts/603426-xcodex-costs> |
 | Skript-ID | **603426** |
 | Locale | `de` (für immer festgelegt) |
-| Stand | v1.0.22, veröffentlicht 2026-11-02 |
+| Stand | v1.0.38, 2026-11-28 |
 
-Kein Auto-Sync: Das Projekt hat kein Git-Repo, GF zieht den Code also nicht selbst.
+Kein Auto-Sync: GF zieht den Code nicht selbst aus dem Repo.
 Neue Version = manueller Upload über `https://greasyfork.org/de/script_versions/new`
 (Code-Datei + `description.md` als Markdown, DE → RU → EN in einem Feld).
+
+## Builds: Ablage in `1_Ausgabe/` (Dauerregel, Nutzeranweisung 2026-11-28)
+
+Jeder fertige Build wird mit korrekter Version **zusätzlich** hier abgelegt:
+
+```
+1_Ausgabe/xcodex-costs-v<version>.user.js
+```
+
+- Quelle bleibt `xcodex-costs.user.js` im Wurzelordner; die Datei in `1_Ausgabe/`
+  ist eine **unveränderte Kopie** genau dieses Stands (Byte-Gleichheit).
+- Dateiname immer `xcodex-costs-v<version>.user.js`, Version = `@version` im Kopf.
+- `1_Ausgabe/` ist in `.gitignore` (Versionskopie, nicht committen).
+- Reihenfolge bei einer neuen Version: Version in der Datei anheben → Tests →
+  Kopie nach `1_Ausgabe/` → Commit/Push/Release → GF-Upload.
 
 ## Prüfen vor „fertig"
 
