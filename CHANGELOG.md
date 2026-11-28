@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## 1.0.39 — 2026-11-28
+
+- **Badge deutlich schmaler:** 162 px statt 237 px. Die Wertespalte war auf die Breite
+  von „verfügbar" ausgelegt und riss dadurch eine große Lücke zwischen Label und Prozentwert.
+- Prozentwerte stehen jetzt **direkt hinter dem Label** (`⚡ 5h 52% · Sa 17:03`),
+  Spalten eng: Symbol 1,7 ch · Label 3,4 ch · Wert 4,3 ch · Reset/Ausgleich.
+- **Dritte Zeile als eigene Zeile** (Gutscheine/Limit/Credits): ihre langen Texte
+  bestimmen nicht mehr die Zahlenspalten; `CR` bleibt rechtsbündig, zu lange Texte
+  werden abgeschnitten. Ohne Inhalt entfällt die Zeile ganz.
+
 ## 1.0.38 — 2026-11-28
 
 - **Badge hat jetzt eine feste Breite** (237 px bei Consolas, in `ch` definiert, damit

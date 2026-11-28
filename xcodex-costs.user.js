@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         xCodex Costs
 // @namespace    https://github.com/immerzu
-// @version      1.0.38
+// @version      1.0.39
 // @description  Zeigt das 5-Stunden-Limit und das wöchentliche Limit des ChatGPT-Kontos als schwebendes Badge auf chatgpt.com. Kein API-Key, keine Modellaufrufe — liest nur die Werte, die die eigene Nutzungsseite selbst abruft.
 // @description:en  Shows the 5-hour limit and the weekly limit of the ChatGPT account as a floating badge on chatgpt.com. No API key and no model calls — it only reads the values your own usage page fetches.
 // @description:ru  Показывает 5-часовой лимит и недельный лимит аккаунта ChatGPT в виде плавающего бейджа на chatgpt.com. Без API-ключа и вызовов моделей — читает только значения, которые запрашивает ваша страница использования.
@@ -51,11 +51,11 @@
         MIN_REFRESH_MS: 15 * 1000,        // Mindestabstand bei Fokus/Start
         STALE_MS: 30 * 60 * 1000,         // ab wann ein Wert als „alt" gilt
         TIMEOUT_MS: 15000,
-        // Feste Badge-Breite. In `ch` statt px, damit sie auch bei anderer
-        // Monoschrift (Menlo, SF Mono) nicht zu schmal wird: 2 px Rahmen
-        // + 18 px Innenabstand + 15 px Spaltenabstände + 33,4 ch Spalten.
-        BADGE_WIDTH: 'calc(33.4ch + 35px)',
-        BADGE_COLUMNS: '2.7ch 10.6ch 9.5ch minmax(0,1fr)',  // Symbol | Label | Wert | Reset
+        // Feste, schmale Badge-Breite. In `ch`, damit sie auch bei anderer
+        // Monoschrift (Menlo, SF Mono) passt: 2 px Rahmen + 18 px Innenabstand
+        // + Spalten 1,7 + 3,4 + 4,3 + 11,6 ch (+ 15 px Abstände) = 21 ch.
+        BADGE_WIDTH: 'calc(21ch + 35px)',
+        BADGE_COLUMNS: '1.7ch 3.4ch 4.3ch minmax(0,1fr)',  // Symbol | Label | Wert | Reset
         DEBUG: false,
         KEY: {
             snapshot: 'xcodex.snapshot',
@@ -444,13 +444,13 @@
             'bottom:16px',
             'z-index:2147483647',
             'display:flex',
+            'flex-direction:column',
+            'align-items:stretch',
             'box-sizing:border-box',
             // Feste Breite: sonst wandert der Rahmen, sobald Reset-Zeiten,
             // Prozentwerte oder die Gutschein-Zeile länger/kürzer werden.
             'width:' + CFG.BADGE_WIDTH,
             'overflow:hidden',
-            'align-items:center',
-            'gap:6px',
             'padding:4px 10px 4px 8px',
             'border-radius:9px',
             'border:1px solid rgba(255,255,255,0.10)',
@@ -470,20 +470,32 @@
         text.dataset.role = 'text';
         text.style.cssText = [
             'display:grid',
-            // Feste Spalten (Symbol | Label | Wert | Reset) — sonst verschiebt
-            // sich der ganze Rahmen mit der Länge des Textes. Die letzte Spalte
-            // gleicht den Rest der festen Badge-Breite aus.
+            // Feste, enge Spalten (Symbol | Label | Wert | Reset): Prozentwert
+            // steht direkt hinter dem Label, die Reset-Zeit rechts. Die letzte
+            // Spalte gleicht den Rest der festen Badge-Breite aus.
             'grid-template-columns:' + CFG.BADGE_COLUMNS,
             'column-gap:5px',
             'row-gap:2px',
             'align-items:center',
             'justify-items:start',
             'white-space:nowrap',
-            // Als Flex-Kind muss das Raster die volle Badge-Breite bekommen,
-            // sonst fällt die Ausgleichsspalte auf 0 zusammen.
-            'flex:1 1 auto',
-            'min-width:0',
-            'width:100%'
+            'width:100%',
+            'min-width:0'
+        ].join(';');
+
+        // Dritte Zeile steht für sich (Gutscheine, Limit, Credits): eigene
+        // Flex-Zeile, damit ihre längeren Texte nicht die Zahlenspalten breit
+        // ziehen. Symbolbreite = erste Rasterspalte, damit alles bündig bleibt.
+        const stat = document.createElement('div');
+        stat.dataset.role = 'stat';
+        stat.style.cssText = [
+            'display:flex',
+            'align-items:center',
+            'column-gap:5px',
+            'margin-top:2px',
+            'white-space:nowrap',
+            'width:100%',
+            'min-width:0'
         ].join(';');
 
         const mk = (role, extra, area) => {
@@ -510,16 +522,17 @@
         const l2label = mk('l2label', ELLIP, '2/2');
         const l2val = mk('l2val', 'font-variant-numeric:tabular-nums;' + ELLIP, '2/3');
         const l2reset = mk('l2reset', 'opacity:0.85;justify-self:end', '2/4');
-        const paceIcon = mk('paceicon', 'justify-self:center;opacity:0.75', '3/1');
+        const paceIcon = mk('paceicon', 'flex:0 0 1.7ch;text-align:center;opacity:0.75');
         paceIcon.textContent = '▣';
-        const statLabel = mk('statlabel', ELLIP, '3/2');
-        const paceVal = mk('paceval', 'font-variant-numeric:tabular-nums;' + ELLIP, '3/3');
-        const statExtra = mk('statextra', 'opacity:0.85;justify-self:end', '3/4');
+        const statLabel = mk('statlabel', ELLIP + ';min-width:0');
+        const paceVal = mk('paceval', 'font-variant-numeric:tabular-nums;' + ELLIP + ';min-width:0');
+        const statExtra = mk('statextra', 'opacity:0.85;margin-left:auto');
 
 
-        [bolt, l1label, l1val, l1reset, dot, l2label, l2val, l2reset,
-            paceIcon, statLabel, paceVal, statExtra].forEach((n) => text.appendChild(n));
+        [bolt, l1label, l1val, l1reset, dot, l2label, l2val, l2reset].forEach((n) => text.appendChild(n));
+        [paceIcon, statLabel, paceVal, statExtra].forEach((n) => stat.appendChild(n));
         badgeEl.appendChild(text);
+        badgeEl.appendChild(stat);
         document.body.appendChild(badgeEl);
 
         applySavedPosition(badgeEl);
@@ -583,8 +596,11 @@
         if (pa) {
             pa.textContent = hasStatus ? '⊘' : '▣';
             pa.style.color = hasStatus ? COLORS.crit : '';
-            pa.style.display = (hasStatus || hasCredits) ? '' : 'none';
+            // Sichtbarkeit statt display, damit die Label-Spalte bündig bleibt.
+            pa.style.visibility = (hasStatus || hasCredits) ? 'visible' : 'hidden';
         }
+        const statRow = el.querySelector('[data-role="stat"]');
+        if (statRow) statRow.style.display = (hasStatus || hasCredits || hasBalance) ? 'flex' : 'none';
         const bolt = el.querySelector('[data-role="bolt"]');
         if (bolt) bolt.style.color = color;
         el.title = view.title;
