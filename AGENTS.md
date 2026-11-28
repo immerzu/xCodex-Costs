@@ -53,15 +53,17 @@ https://raw.githubusercontent.com/immerzu/xCodex-Costs/main/xcodex-costs.user.js
 ```
 
 - Sync-Art: **Automatisch** (GF prüft regelmäßig auf eine höhere `@version`).
-- Zusätzlich GitHub-Webhook (Push → GF sofort), Payload
-  `https://greasyfork.org/de/users/1629833-immerzu/webhook`, Content-Type `application/json`.
 - **Kein manueller Upload nötig.** Version in `xcodex-costs.user.js` anheben und pushen;
   GF übernimmt den Stand selbst. Sofort anstoßen:
   <https://greasyfork.org/de/scripts/603426-xcodex-costs/admin>
   → „Jetzt aktualisieren und synchronisieren".
+- **GitHub-Webhook ist hier nicht eingerichtet:** GF verlangt eine HMAC-Signatur mit dem
+  Nutzer-Secret (`users/webhook-info`); ohne Secret antwortet der Endpunkt mit HTTP 403
+  (geprüft 2026-11-28, GitHub-Hook wieder entfernt). Der 403-Hook aus 2026-08 bei xLoader
+  und Co. ist aus demselben Grund wirkungslos — dort greift ebenfalls die GF-Automatik.
 - **Nicht jsDelivr als Sync-Quelle verwenden** (früher so eingestellt): `cdn.jsdelivr.net/gh/...@main`
-  liefert nach einem Push bis zu 12 h den alten Stand — GF sah dann tagelang die alte Version.
-  Raw-URL nutzen, die ist sofort aktuell.
+  liefert nach einem Push bis zu 12 h den alten Stand — GF sah dann tagelang die alte Version
+  (so blieb GF am 28.11.2026 auf 1.0.37, obwohl 1.0.39 längst gepusht war). Raw-URL nutzen.
 
 ## Builds: Ablage in `1_Ausgabe/` (Dauerregel, Nutzeranweisung 2026-11-28)
 
