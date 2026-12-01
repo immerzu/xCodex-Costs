@@ -11,7 +11,8 @@ als schwebendes Badge auf **chatgpt.com** — plus die vorhandenen Reset-Gutsche
 
 ## Deutsch
 
-Drei Zeilen, ein Raster: Symbol | Label | Wert | Reset-Zeitpunkt.
+Drei Zeilen, ein Raster: Symbol | Label | Wert | Reset-Zeitpunkt. Das Badge ist
+**162 px breit und in der Breite fest** — der Prozentwert steht direkt hinter dem Label.
 
 | Zeile | Symbol | Bedeutung |
 |---|---|---|
@@ -38,6 +39,10 @@ Ist das Limit erreicht, bleiben die Zahlen stehen und Zeile 3 zeigt den Status:
    — oder `xcodex-costs.user.js` importieren (Hilfsmittel → „Aus Datei importieren").
 3. `chatgpt.com` öffnen.
 
+**Updates kommen automatisch:** Greasy Fork synchronisiert den Quelltext aus diesem Repo
+(`raw.githubusercontent.com/…/main/xcodex-costs.user.js`); Tampermonkey holt die neue Version
+von Greasy Fork. Kein manueller Upload nötig.
+
 **Wichtig:** Steht `chatgpt.com` in Tampermonkeys Negativliste (Einstellungen → Sicherheit),
 startet dort **kein** Userscript und das Badge bleibt unsichtbar.
 
@@ -45,7 +50,8 @@ startet dort **kein** Userscript und das Badge bleibt unsichtbar.
 
 ## Русский
 
-Три строки, один растр: символ | метка | значение | время сброса.
+Три строки, один растр: символ | метка | значение | время сброса. Бейдж **шириной 162 px,
+ширина фиксированная** — процент стоит сразу после метки.
 
 | Строка | Символ | Значение |
 |---|---|---|
@@ -71,6 +77,10 @@ startet dort **kein** Userscript und das Badge bleibt unsichtbar.
    — или импортировать `xcodex-costs.user.js` (Hilfsmittel → «Aus Datei importieren»).
 3. Открыть `chatgpt.com`.
 
+**Обновления приходят автоматически:** Greasy Fork синхронизирует код из этого репозитория
+(`raw.githubusercontent.com/…/main/xcodex-costs.user.js`), Tampermonkey забирает новую версию
+с Greasy Fork. Ручная загрузка не нужна.
+
 **Важно:** Если `chatgpt.com` есть в «негативном списке» Tampermonkey (Einstellungen →
 Sicherheit), там **не запускается** ни один юзерскрипт и бейдж не появится.
 
@@ -78,7 +88,8 @@ Sicherheit), там **не запускается** ни один юзерскр
 
 ## English
 
-Three lines, one grid: symbol | label | value | reset time.
+Three lines, one grid: symbol | label | value | reset time. The badge is **162 px wide with a
+fixed width** — the percentage sits directly behind the label.
 
 | Line | Symbol | Meaning |
 |---|---|---|
@@ -103,6 +114,10 @@ When the limit is reached, the numbers stay and line 3 shows the status:
 2. [Greasy Fork](https://greasyfork.org/de/scripts/603426-xcodex-costs) → "Install"
    — or import `xcodex-costs.user.js` (Utilities → "Import from file").
 3. Open `chatgpt.com`.
+
+**Updates arrive automatically:** Greasy Fork syncs the source from this repository
+(`raw.githubusercontent.com/…/main/xcodex-costs.user.js`); Tampermonkey pulls the new version
+from Greasy Fork. No manual upload needed.
 
 **Important:** If `chatgpt.com` is on Tampermonkey's block list (Settings → Security), **no**
 userscript runs there and the badge stays invisible.
@@ -140,5 +155,16 @@ und `// #endregion PURE`.
 zeigt das Badge einen Fehlerzustand. Nach dem Abmelden: „Login nötig". Bei anderen Plänen
 richten sich die Labels nach `limit_window_seconds` (18000 → 5 h, 604800 → Woche).
 
+**Aufbau des Badges:** feste Breite `calc(21ch + 35px)` (≈ 162 px bei Consolas), Raster
+`1,7 ch · 3,4 ch · 4,3 ch · 1fr` (Symbol · Label · Wert · Reset), dritte Zeile als eigene
+Flex-Zeile. Die Breite hängt damit **nicht** am Text — weder fehlende Reset-Zeiten noch
+`100 %` oder die Gutschein-Zeile verändern den Rahmen. Zu lange Texte werden abgeschnitten.
+
+**Veröffentlichung:** Greasy Fork synchronisiert **automatisch** aus diesem Repo
+(`raw.githubusercontent.com/immerzu/xCodex-Costs/main/xcodex-costs.user.js`). Ablauf pro Version:
+Version in `@version` anheben → `node test/parse.test.mjs` → Kopie nach `1_Ausgabe/` →
+Commit/Push → GitHub-Release `v<version>`. GF und Tampermonkey ziehen den Rest selbst.
+
 **Dateien:** `xcodex-costs.user.js` (Skript) · `test/parse.test.mjs` (Tests) ·
-`memory/` (Endpunkt-Belege) · `docs/` (Screenshots) · `description.md` (GF-Beschreibung DE/RU/EN).
+`1_Ausgabe/` (Versionskopien, nicht im Repo) · `docs/` (Screenshots) ·
+`CHANGELOG.md` (Verlauf) · `description.md` (GF-Beschreibung DE/RU/EN) · `AGENTS.md` (Arbeitsregeln).
