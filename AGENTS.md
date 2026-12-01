@@ -53,6 +53,10 @@ https://raw.githubusercontent.com/immerzu/xCodex-Costs/main/xcodex-costs.user.js
 ```
 
 - Sync-Art: **Automatisch** (GF prüft regelmäßig auf eine höhere `@version`).
+- **Beschreibung wird ebenfalls synchronisiert**, aus
+  `https://raw.githubusercontent.com/immerzu/xCodex-Costs/main/description.md`
+  (GF-Admin → „Standardmäßige zusätzliche Informationen", Markdown). Sie wird **je Version**
+  übernommen — eine geänderte Beschreibung braucht deshalb eine neue `@version`.
 - **Kein manueller Upload nötig.** Version in `xcodex-costs.user.js` anheben und pushen;
   GF übernimmt den Stand selbst. Sofort anstoßen:
   <https://greasyfork.org/de/scripts/603426-xcodex-costs/admin>
