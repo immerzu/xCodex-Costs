@@ -43,20 +43,23 @@ Vorbild/Referenz für Aufbau und Ton: `F:\001_Coding_Projekte\xDSH_Costs`.
 | Greasy Fork | <https://greasyfork.org/de/scripts/603426-xcodex-costs> |
 | Skript-ID | **603426** |
 | Locale | `de` (für immer festgelegt) |
-| Stand | v1.0.39, 2026-11-28 |
+| Stand | v1.0.40, 2026-12-01 |
 
-**Auto-Update (geprüft 2026-11-28).** Greasy Fork synchronisiert den Quelltext
+**Auto-Update (geprüft 2026-11-28 / 2026-12-01).** Greasy Fork synchronisiert den Quelltext
 **automatisch** aus dem GitHub-Repo:
 
 ```
-https://raw.githubusercontent.com/immerzu/xCodex-Costs/main/xcodex-costs.user.js
+https://raw.githubusercontent.com/immerzu/xCodex-Costs/refs/heads/main/xcodex-costs.user.js
 ```
 
 - Sync-Art: **Automatisch** (GF prüft regelmäßig auf eine höhere `@version`).
 - **Beschreibung wird ebenfalls synchronisiert**, aus
-  `https://raw.githubusercontent.com/immerzu/xCodex-Costs/main/description.md`
+  `https://raw.githubusercontent.com/immerzu/xCodex-Costs/refs/heads/main/description.md`
   (GF-Admin → „Standardmäßige zusätzliche Informationen", Markdown). Sie wird **je Version**
   übernommen — eine geänderte Beschreibung braucht deshalb eine neue `@version`.
+- Die `refs/heads/main`-Form nutzen: GF hat bei der Kurzform `.../main/...` minutenlang die
+  alte Fassung aus dem HTTP-Cache gesehen („keine Änderungen gefunden", 01.12.2026); mit
+  `refs/heads` kam die neue Version sofort.
 - **Kein manueller Upload nötig.** Version in `xcodex-costs.user.js` anheben und pushen;
   GF übernimmt den Stand selbst. Sofort anstoßen:
   <https://greasyfork.org/de/scripts/603426-xcodex-costs/admin>
