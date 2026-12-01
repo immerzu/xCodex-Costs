@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 1.0.40 — 2026-12-01
+
+- **Nur Beschreibung, kein Code:** `description.md` (DE · RU · EN) neu geschrieben —
+  Rest-Prozent wie auf der Nutzungsseite, Gutschein-Zeile ohne Anzahl/Datum (steht im Tooltip),
+  Credits `CR …`, feste Badge-Breite, Auto-Update über Greasy Fork.
+- Neue Version nötig, weil Greasy Fork die Beschreibung je Version aus `description.md` zieht.
+
 ## 1.0.39 — 2026-11-28
 
 - **Badge deutlich schmaler:** 162 px statt 237 px. Die Wertespalte war auf die Breite
